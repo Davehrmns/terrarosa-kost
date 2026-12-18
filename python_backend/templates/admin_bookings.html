@@ -1,0 +1,32 @@
+{% extends "admin_base.html" %}
+{% block title %}Pemesanan Kamar{% endblock %}
+{% block content %}
+<div class="space-y-5">
+  <section class="rounded-2xl border bg-white p-6 shadow">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#C6A66B]">Alur pemesanan penghuni</p>
+    <h1 class="mt-2 text-3xl font-bold text-[#14243A]">Pemesanan Kamar</h1>
+    <p class="mt-2 text-sm text-slate-600">Setujui pemesanan, verifikasi deposit dan pembayaran check-in. Setiap keputusan dikirim ke penghuni.</p>
+  </section>
+  {% for booking in bookings %}
+  <article class="space-y-4 rounded-2xl border bg-white p-5 shadow">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-[#14243A]">{{booking.user_name|e}} · Kamar {{booking.no_kamar|e}}</h2>
+        <p class="mt-1 text-sm text-slate-500">{{booking.email|e}} · {{booking.tanggal_masuk}} sampai {{booking.tanggal_keluar}} · {{booking.durasi_sewa}} bulan</p>
+        <p class="mt-1 text-sm text-slate-600">Total Rp {{'{:,.0f}'.format(booking.total_harga|float).replace(',', '.')}} · Deposit Rp {{'{:,.0f}'.format((booking.deposit_amount or booking.dp_amount or 0)|float).replace(',', '.')}}</p>
+      </div>
+      <span class="rounded-full bg-[#F5F3EE] px-3 py-1.5 text-sm font-bold capitalize">{{booking.status_pemesanan|replace('_',' ')|e}}</span>
+    </div>
+    {% if booking.bukti_deposit %}<a class="inline-flex items-center gap-3 text-sm font-semibold text-[#A88445]" href="/storage/{{booking.bukti_deposit|e}}" target="_blank"><img class="h-16 w-20 rounded-lg object-cover" src="/storage/{{booking.bukti_deposit|e}}" alt="Bukti deposit">Lihat bukti deposit · {{booking.deposit_status|e}}</a>{% endif %}
+    {% if booking.pending_tx_id %}<div class="rounded-xl bg-blue-50 p-3 text-sm text-blue-900"><b>Menunggu verifikasi pembayaran</b> · Metode {{booking.pending_method|e if booking.pending_method else "transfer"|e}}{% if booking.pending_proof %} · <a class="font-bold underline" href="/storage/{{booking.pending_proof|e}}" target="_blank">Lihat bukti</a>{% elif booking.pending_method=="tunai" %} · Konfirmasi uang tunai diterima secara langsung{% endif %}</div>{% endif %}
+    <div class="flex flex-wrap gap-3 border-t pt-4">
+      {% if booking.status_pemesanan in ['pending','menunggu_dp'] %}<form method="post" action="/admin/pemesanan/{{booking.id}}/approve"><input type="hidden" name="csrf" value="{{csrf}}"><button class="rounded-xl bg-emerald-600 px-4 py-2.5 font-bold text-white">Setujui Pemesanan</button></form>{% endif %}
+      {% if booking.deposit_status=='menunggu_verifikasi' %}<form method="post" action="/admin/pemesanan/{{booking.id}}/verify-dp"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="action" value="approve"><button class="rounded-xl bg-emerald-600 px-4 py-2.5 font-bold text-white">Verifikasi Deposit</button></form><form method="post" action="/admin/pemesanan/{{booking.id}}/verify-dp" class="flex flex-wrap gap-2"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="action" value="reject"><input class="form-field min-w-52" name="alasan_penolakan" placeholder="Alasan bukti ditolak"><button class="rounded-xl border border-red-200 px-4 py-2.5 font-bold text-red-700">Tolak Bukti Deposit</button></form>{% endif %}
+      {% if booking.status_pemesanan=='menunggu_checkin' and booking.deposit_status=='lunas' and booking.pending_tx_id %}<form method="post" action="/admin/pemesanan/{{booking.id}}/verify-checkin"><input type="hidden" name="csrf" value="{{csrf}}"><button class="rounded-xl bg-emerald-600 px-4 py-2.5 font-bold text-white">Verifikasi Pembayaran & Check-in</button></form>{% endif %}
+      <a class="rounded-xl border border-[#C6A66B] px-4 py-2.5 font-bold text-[#14243A]" href="/admin/pemesanan/{{booking.id}}">Data pesanan &amp; check-in</a>
+      {% if booking.status_pemesanan not in ['ditolak','selesai','batal'] %}<form method="post" action="/admin/pemesanan/{{booking.id}}/reject" class="flex flex-wrap gap-2"><input type="hidden" name="csrf" value="{{csrf}}"><input class="form-field min-w-52" name="alasan_penolakan" placeholder="Alasan penolakan"><button class="rounded-xl border border-red-200 px-4 py-2.5 font-bold text-red-700">Tolak Pemesanan</button></form>{% endif %}
+    </div>
+  </article>
+  {% else %}<div class="rounded-2xl border border-dashed bg-white p-10 text-center text-slate-500">Belum ada data pemesanan.</div>{% endfor %}
+</div>
+{% endblock %}

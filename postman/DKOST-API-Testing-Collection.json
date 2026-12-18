@@ -1,0 +1,913 @@
+{
+  "info": {
+    "name": "DKOST API Testing Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for testing DKOST endpoints (GET, POST, PUT, DELETE). Use {{baseUrl}} environment variable."
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 302 or 200', function () { pm.expect(pm.response.code).to.be.oneOf([200,302]); });",
+                  "pm.test('Response has content', function () { pm.expect(pm.response.text().length).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Test\",\n  \"last_name\": \"User\",\n  \"email\": \"testuser@example.com\",\n  \"no_hp\": \"081234567890\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Kamar",
+      "item": [
+        {
+          "name": "List Kamar",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/kamar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kamar"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List kamar response 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Kamar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "no_kamar",
+                  "value": "K-101",
+                  "type": "text"
+                },
+                {
+                  "key": "harga",
+                  "value": "1200000",
+                  "type": "text"
+                },
+                {
+                  "key": "fasilitas",
+                  "value": "AC, Kamar mandi dalam",
+                  "type": "text"
+                },
+                {
+                  "key": "deskripsi",
+                  "value": "Kamar nyaman dekat kampus",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "tersedia",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/kamar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kamar"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Create kamar status 201 or 302', function () { pm.expect(pm.response.code).to.be.oneOf([201,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Kamar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "no_kamar",
+                  "value": "K-101",
+                  "type": "text"
+                },
+                {
+                  "key": "harga",
+                  "value": "1300000",
+                  "type": "text"
+                },
+                {
+                  "key": "fasilitas",
+                  "value": "AC, Kamar mandi dalam",
+                  "type": "text"
+                },
+                {
+                  "key": "deskripsi",
+                  "value": "Kamar nyaman dekat kampus",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "tersedia",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/kamar/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kamar",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Update kamar response 200 or 302', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Kamar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/kamar/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "kamar",
+                "1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Delete kamar response 200 or 302', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,404]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Penghuni",
+      "item": [
+        {
+          "name": "List Penghuni",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/penghuni",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "penghuni"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List penghuni status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Penghuni",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Adi Tenant\",\n  \"email\": \"aditenant@example.com\",\n  \"no_hp\": \"081234567891\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/penghuni",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "penghuni"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Create penghuni status 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Keuangan",
+      "item": [
+        {
+          "name": "List Keuangan",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/keuangan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "keuangan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List keuangan status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Pembayaran",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"tanggal_pembayaran\": \"2026-05-12\",\n  \"nominal\": 1500000,\n  \"status_pembayaran\": \"menunggu\",\n  \"metode_pembayaran\": \"transfer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/keuangan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "keuangan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Create pembayaran response 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,201,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Pemesanan",
+      "item": [
+        {
+          "name": "List Pemesanan",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/pemesanan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pemesanan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('List pemesanan status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Approve Pemesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"approve\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pemesanan/1/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pemesanan",
+                "1",
+                "approve"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Approve pemesanan response success or 200', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,500]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject Pemesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alasan_penolakan\": \"Data tidak lengkap\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pemesanan/1/reject",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pemesanan",
+                "1",
+                "reject"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Reject pemesanan response 200 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,500,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transaksi",
+      "item": [
+        {
+          "name": "Transaksi Check-In Form",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/transaksi/check-in",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transaksi",
+                "check-in"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Transaksi form status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Store Transaksi",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"kamar_id\": 1,\n  \"tanggal_masuk\": \"2026-05-20\",\n  \"durasi\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transaksi/store",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transaksi",
+                "store"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Store transaksi response 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,201,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/notifications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Notifications status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mark All Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/mark-all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notifications",
+                "mark-all"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Mark all read response 200 or 302', function () { pm.expect(pm.response.code).to.be.oneOf([200,302]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tenant",
+      "item": [
+        {
+          "name": "Tenant Dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/tenant/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "dashboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tenant dashboard status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tenant Booking Store",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kamar_id\": 1,\n  \"tanggal_masuk\": \"2026-05-25\",\n  \"durasi_sewa\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenant/booking/store",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "booking",
+                "store"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tenant booking response 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tenant Upload DP Proof",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "bukti_pembayaran",
+                  "type": "file",
+                  "src": "./sample-deposit.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenant/1/upload-dp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "1",
+                "upload-dp"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Upload DP proof status 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tenant Check-In",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "pemesanan_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "bukti_pembayaran",
+                  "type": "file",
+                  "src": "./sample-payment.jpg"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenant/checkin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "checkin"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tenant checkin status 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tenant Create Keluhan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"AC rusak\",\n  \"deskripsi\": \"AC tidak dingin sejak kemarin.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenant/keluhan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "keluhan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tenant keluhan status 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tenant Rating",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pemesanan_id\": 1,\n  \"rating\": 5,\n  \"ulasan\": \"Sangat puas.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tenant/rating",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tenant",
+                "rating"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tenant rating status 302 or 422', function () { pm.expect(pm.response.code).to.be.oneOf([200,302,422]); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

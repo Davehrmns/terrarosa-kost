@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "no_kamar": "K-28",
+    "harga": "1000000.00",
+    "fasilitas": "Kasur, Lemari, WiFi",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/bnxVcmhwrV5Ch6SHMKJuwzFAICR99zRxyfOpVm58.jpg",
+    "created_at": "2025-12-12 08:50:30",
+    "updated_at": "2026-12-15 22:03:54"
+  },
+  {
+    "id": 2,
+    "no_kamar": "K-30",
+    "harga": "500000.00",
+    "fasilitas": "Kasur, Lemari, WiFi",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/9msZ3W5saYzUOQWaYxRaaFQLTYzYmqBnhHxgkJNn.jpg",
+    "created_at": "2025-12-12 08:50:30",
+    "updated_at": "2026-12-15 13:52:26"
+  },
+  {
+    "id": 3,
+    "no_kamar": "K-12",
+    "harga": "750000.00",
+    "fasilitas": "Kasur, Lemari, WiFi, KM Dalam",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/lURvcZg3ia4LZx67JUv4WhnvsvcfjbzxvLn8vM5X.jpg",
+    "created_at": "2025-12-12 08:50:30",
+    "updated_at": "2026-12-15 22:03:18"
+  },
+  {
+    "id": 4,
+    "no_kamar": "K-10",
+    "harga": "750000.00",
+    "fasilitas": "Kasur, Lemari, WiFi",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/aMI5z6JobFP09IPF7EfBD7W4UWrV6zkUQP00r85S.jpg",
+    "created_at": "2025-12-12 08:50:30",
+    "updated_at": "2026-12-15 22:03:08"
+  },
+  {
+    "id": 5,
+    "no_kamar": "K-27",
+    "harga": "1000000.00",
+    "fasilitas": "Kasur, Lemari, WiFi, AC",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/Ye7dkiljbCV9xhzs2u7IPgCgr9nkMsEKsmpPe25o.jpg",
+    "created_at": "2025-12-12 08:50:30",
+    "updated_at": "2026-12-15 13:52:26"
+  },
+  {
+    "id": 6,
+    "no_kamar": "K-17",
+    "harga": "750000.00",
+    "fasilitas": "VIP: AC, TV, Kulkas, KM Dalam",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/fMxPtyHT5vxNvzQ6UsB7oB9E1wLccqmksiQOsUA5.jpg",
+    "created_at": "2025-12-12 08:50:31",
+    "updated_at": "2026-12-15 22:03:29"
+  },
+  {
+    "id": 7,
+    "no_kamar": "K-14",
+    "harga": "750000.00",
+    "fasilitas": "Kasur, Lemari, WiFi, AC",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/66nvm2OI5vCkVeytgG3Zd66CvTBYW0iuXOcLvA8Z.jpg",
+    "created_at": "2025-12-12 08:50:31",
+    "updated_at": "2026-12-15 22:03:31"
+  },
+  {
+    "id": 8,
+    "no_kamar": "K-21",
+    "harga": "1000000.00",
+    "fasilitas": "VIP: AC, TV, Kulkas, KM Dalam",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/PoAa1VrSpMkcx8n5O24XXyNlBQRjW5HSlu15rnty.jpg",
+    "created_at": "2025-12-12 08:50:31",
+    "updated_at": "2026-12-15 22:03:34"
+  },
+  {
+    "id": 9,
+    "no_kamar": "K-26",
+    "harga": "500000.00",
+    "fasilitas": "VIP: AC, TV, Kulkas, KM Dalam",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/VSZkLeQWBWE3JVJvduXs2H7dnelOdSwFaeG3XwIK.jpg",
+    "created_at": "2025-12-12 08:50:31",
+    "updated_at": "2026-12-15 22:03:36"
+  },
+  {
+    "id": 10,
+    "no_kamar": "K-24",
+    "harga": "600000.00",
+    "fasilitas": "Kasur, Lemari, WiFi",
+    "deskripsi": null,
+    "status": "tersedia",
+    "foto": "kamar-images/wKirL8UuZ5f1g0BubnMWk0JnMww4207ko1E4WJtv.jpg",
+    "created_at": "2025-12-12 08:50:31",
+    "updated_at": "2026-12-15 22:03:26"
+  },
+  {
+    "id": 13,
+    "no_kamar": "A-103",
+    "harga": "850000.00",
+    "fasilitas": "AC, Lemari, Kasur",
+    "deskripsi": "Kamar ukuran 3x4 meter",
+    "status": "pending",
+    "foto": "kamar-images/kpNOCvZb8bjeEGLXSrQFHgp2NUkRZwr4g1H2PyNo.jpg",
+    "created_at": "2026-04-22 00:25:28",
+    "updated_at": "2026-12-15 21:42:25"
+  },
+  {
+    "id": 14,
+    "no_kamar": "A-104",
+    "harga": "850000.00",
+    "fasilitas": "AC, Lemari, Kasur",
+    "deskripsi": "Kamar ukuran 3x4 meter",
+    "status": "tersedia",
+    "foto": "kamar-images/dMVLlEXzclSSRHnLDyJ9WdKpHkKfXq4CaWfSgoud.jpg",
+    "created_at": "2026-04-22 00:33:51",
+    "updated_at": "2026-12-15 22:02:56"
+  }
+]

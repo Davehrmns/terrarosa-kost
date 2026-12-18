@@ -1,0 +1,48 @@
+<style>
+  .tn-tenant-navbar{position:sticky;top:0;z-index:50;border-bottom:1px solid #e2e8f0;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(16,185,129,.08)}
+  .tn-tenant-bar{display:flex;min-height:4rem;max-width:80rem;margin:auto;align-items:center;justify-content:space-between;gap:.7rem;padding:.55rem 1rem}
+  .tn-tenant-brand{display:flex;align-items:center;gap:.65rem;color:inherit;text-decoration:none;white-space:nowrap}
+  .tn-tenant-mark{display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:linear-gradient(135deg,#10b981,#0d9488);color:white;font-size:.75rem;font-weight:900;box-shadow:0 4px 12px #10b98144}
+  .tn-tenant-links{display:flex;align-items:center;gap:.25rem;border:1px solid #e2e8f0;border-radius:.8rem;background:#f1f5f9;padding:.3rem}
+  .tn-tenant-links a{border-radius:.55rem;padding:.55rem .8rem;color:#64748b;text-decoration:none;font-size:.84rem;font-weight:650;transition:.2s}
+  .tn-tenant-links a:hover{transform:translateY(-1px);background:#e2e8f0;color:#059669}
+  .tn-tenant-links a.active{background:linear-gradient(135deg,#10b981,#0d9488);color:white;box-shadow:0 4px 12px #10b98155}
+  .tn-tenant-actions{display:flex;align-items:center;gap:.45rem}
+  .tn-tenant-iconbtn{display:grid;width:2.4rem;height:2.4rem;place-items:center;border:0;border-radius:.75rem;background:#f1f5f9;color:#334155;cursor:pointer;font-size:1rem}
+  .tn-tenant-avatar{display:grid;width:2.4rem;height:2.4rem;place-items:center;border-radius:.75rem;background:linear-gradient(135deg,#10b981,#0d9488);color:white;font-weight:800}
+  .tn-tenant-logout{display:flex;align-items:center;gap:.35rem;border:0;border-radius:.75rem;background:#fff1f2;padding:.65rem .8rem;color:#be123c;font-weight:700;cursor:pointer}
+  .tn-tenant-mobile{display:none;max-width:80rem;margin:auto;padding:0 1rem 1rem}
+  .tn-tenant-mobile[hidden]{display:none}
+  .tn-tenant-mobile a{display:block;border-radius:.65rem;padding:.7rem .85rem;color:#475569;text-decoration:none;font-weight:650}
+  .tn-tenant-mobile a.active{background:#ecfdf5;color:#047857}
+  body.dark-mode .tn-tenant-navbar{border-color:#334155;background:rgba(15,23,42,.92);color:#f1f5f9}
+  body.dark-mode .tn-tenant-links{border-color:#475569;background:#1e293b}
+  body.dark-mode .tn-tenant-links a{color:#cbd5e1}
+  body.dark-mode .tn-tenant-links a.active{color:#fff}
+  body.dark-mode .tn-tenant-iconbtn{background:#1e293b;color:#fbbf24}
+  body.dark-mode .tn-tenant-mobile a{color:#cbd5e1}
+  body.dark-mode .tn-tenant-mobile a.active{background:#064e3b;color:#a7f3d0}
+  @media(max-width:900px){.tn-tenant-links{display:none}.tn-tenant-mobile.open{display:block}.tn-tenant-mobile.open[hidden]{display:block}}
+  @media(max-width:480px){.tn-tenant-brand-title{font-size:.75rem}.tn-tenant-brand-subtitle{font-size:.62rem}.tn-tenant-logout span{display:none}}
+</style>
+<nav class="tn-tenant-navbar" aria-label="Navigasi penghuni">
+  <div class="tn-tenant-bar">
+    <a class="tn-tenant-brand" href="/tenant/dashboard"><span class="tn-tenant-mark">TR</span><span><b class="tn-tenant-brand-title" style="display:block;letter-spacing:.04em">TerraRosa Kost</b><small class="tn-tenant-brand-subtitle" style="opacity:.6">Dashboard Penyewa</small></span></a>
+    <div class="tn-tenant-links">
+      {% for href,label in [('/tenant/dashboard','Dashboard'),('/tenant/kamar','Kamar'),('/tenant/pindah-kamar','Pindah Kamar'),('/tenant/kios','Warung'),('/tenant/pembayaran','Pembayaran'),('/tenant/keluhan','Keluhan'),('/tenant/rating','Rating')] %}<a href="{{href}}" class="{{'active' if tenant_active==href else ''}}">{{label}}</a>{% endfor %}
+    </div>
+    <div class="tn-tenant-actions">
+      <button id="tenantMenuToggle" class="tn-tenant-iconbtn" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="tenantMobileMenu">☰</button>
+      <button id="themeToggle" class="tn-tenant-iconbtn" type="button" title="Ganti tema" aria-label="Ganti tema">☼</button>
+      <div class="tn-tenant-avatar" title="{{user.name|e}}">{{user.name[:1]|upper|e}}</div>
+      <a href="/login" class="tn-tenant-logout" style="text-decoration:none">Ganti akun</a>
+      <form action="/logout" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><button class="tn-tenant-logout" type="submit"><span>Keluar</span> ⇥</button></form>
+    </div>
+  </div>
+  <div id="tenantMobileMenu" class="tn-tenant-mobile" hidden>
+    {% for href,label in [('/tenant/dashboard','Dashboard'),('/tenant/kamar','Kamar'),('/tenant/pindah-kamar','Pindah Kamar'),('/tenant/kios','Warung'),('/tenant/pembayaran','Pembayaran'),('/tenant/keluhan','Keluhan'),('/tenant/rating','Rating')] %}<a href="{{href}}" class="{{'active' if tenant_active==href else ''}}">{{label}}</a>{% endfor %}
+  </div>
+</nav>
+<script>
+(()=>{const body=document.body;const theme=document.getElementById('themeToggle');const menuBtn=document.getElementById('tenantMenuToggle');const menu=document.getElementById('tenantMobileMenu');const saved=localStorage.getItem('tn-theme');body.classList.add(saved==='dark'?'dark-mode':'light-mode');theme?.addEventListener('click',()=>{const dark=body.classList.toggle('dark-mode');body.classList.toggle('light-mode',!dark);localStorage.setItem('tn-theme',dark?'dark':'light');theme.textContent=dark?'☾':'☼'});menuBtn?.addEventListener('click',()=>{const open=menu.hidden;menu.hidden=!open;menu.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Tutup navigasi':'Buka navigasi')})})();
+</script>

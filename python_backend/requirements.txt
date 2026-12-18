@@ -1,0 +1,4 @@
+# Dependensi kecil untuk backend Python tanpa framework web.
+Jinja2
+PyMySQL
+bcrypt

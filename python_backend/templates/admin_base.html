@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>{% block title %}Admin Dashboard{% endblock %} - TerraRosa Kost</title>
+  <link rel="stylesheet" href="/build/assets/app-2duE8gRe.css">
+  <style>
+    :root{--navy:#14243a;--navy-dark:#101b2b;--gold:#c6a66b;--emerald:#10b981;--teal:#0d9488}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#f8fafc 0%,#e0f2fe 50%,#dbeafe 100%);color:#1e293b}
+    .admin-shell{min-height:100vh}.admin-sidebar{position:fixed;inset:0 auto 0 0;z-index:40;display:flex;width:18rem;flex-direction:column;overflow-y:auto;background:linear-gradient(180deg,var(--navy),var(--navy-dark));box-shadow:2px 0 30px #0004;transition:transform .25s ease}
+    .admin-brand{display:flex;align-items:center;gap:.75rem;border-bottom:1px solid #ffffff18;padding:1.25rem;color:white;text-decoration:none}.admin-brand-mark{display:grid;width:3rem;height:3rem;flex:none;place-items:center;border-radius:1rem;background:var(--gold);color:var(--navy);font-size:1.2rem;font-weight:900}
+    .admin-nav{flex:1;padding:1.2rem 1rem}.admin-nav-section{margin:1rem .9rem .45rem;color:#94a3b8;font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.admin-nav-link{position:relative;display:flex;align-items:center;gap:.75rem;margin:.15rem 0;border-radius:.75rem;padding:.8rem 1rem;color:#cbd5e1;text-decoration:none;font-size:.9rem;font-weight:600;transition:background .18s,color .18s,transform .18s}.admin-nav-link:hover{background:#ffffff12;color:white}.admin-nav-link.active{transform:translateX(4px);background:linear-gradient(90deg,var(--emerald),var(--teal));color:white;box-shadow:0 4px 20px #10b98166}.admin-nav-icon{width:1.25rem;text-align:center;opacity:.9}
+    .admin-main{min-height:100vh;margin-left:18rem}.admin-topbar{position:sticky;top:0;z-index:30;display:flex;min-height:4.5rem;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:var(--navy);padding:.7rem 1.5rem;color:white;box-shadow:0 8px 24px #14243a22}.admin-page{max-width:1500px;margin:0 auto;padding:1.5rem}.admin-mobile-toggle{display:none;border:0;background:transparent;color:white;font-size:1.4rem}.admin-veil{display:none}
+    .admin-alert{margin-bottom:1.2rem;border:1px solid;border-radius:.8rem;padding:.85rem 1rem;font-weight:600}.admin-alert.success{border-color:#a7f3d0;background:#ecfdf5;color:#047857}.admin-alert.error{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+    .admin-notice{position:relative}.admin-notice-button{display:flex;align-items:center;gap:.5rem;border:1px solid #ffffff20;border-radius:.8rem;background:#ffffff0d;padding:.6rem .8rem;color:white;font-weight:700;cursor:pointer}.admin-notice-count{display:grid;min-width:1.3rem;height:1.3rem;place-items:center;border-radius:99px;background:#f43f5e;padding:0 .3rem;font-size:.7rem}.admin-notice-menu{position:absolute;top:calc(100% + .7rem);right:0;z-index:60;width:min(24rem,calc(100vw - 2rem));overflow:hidden;border:1px solid #334155;border-radius:1rem;background:#1e293b;box-shadow:0 20px 45px #0005}.admin-notice-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;padding:1rem;font-weight:800}.admin-notice-item{display:block;border-bottom:1px solid #ffffff12;padding:.85rem 1rem;color:#e2e8f0;text-decoration:none;font-size:.85rem}.admin-notice-item:hover{background:#ffffff0b}.admin-notice-item small{display:block;margin-top:.3rem;color:#94a3b8}.admin-notice-all{display:block;padding:.85rem 1rem;color:#6ee7b7;text-align:center;text-decoration:none;font-weight:700}
+    @media(max-width:1023px){.admin-sidebar{transform:translateX(-100%)}.admin-sidebar.open{transform:translateX(0)}.admin-main{margin-left:0}.admin-mobile-toggle{display:inline-flex}.admin-veil.show{position:fixed;inset:0;z-index:35;display:block;border:0;background:#02061799}}
+  </style>
+</head>
+<body>
+<div class="admin-shell">
+  <button class="admin-veil" id="adminVeil" aria-label="Tutup menu"></button>
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a class="admin-brand" href="/admin/dashboard"><span class="admin-brand-mark">TR</span><span><b style="display:block;letter-spacing:.08em">TerraRosa Kost</b><small style="color:#cbd5e1">Kost Management System</small></span></a>
+    <nav class="admin-nav" aria-label="Menu admin">
+      <p class="admin-nav-section">Menu Utama</p>
+      {% for href,label,icon in [('/admin/dashboard','Dashboard','⌂'),('/admin/kamar','Data Kamar','▦'),('/admin/penghuni','Penghuni','♙'),('/admin/pemesanan','Pemesanan','▤'),('/admin/pindah-kamar','Permintaan Pindah','⇄'),('/admin/transaksi','Check-in / Transaksi','⇆'),('/admin/kios','Warung / Kios','▣')] %}
+        <a class="admin-nav-link {{ 'active' if active==href else '' }}" href="{{href}}"><span class="admin-nav-icon">{{icon}}</span>{{label}}</a>
+      {% endfor %}
+      <p class="admin-nav-section">Keuangan</p>
+      {% for href,label,icon in [('/admin/keuangan','Keuangan','Rp'),('/admin/tagihan','Manajemen Tagihan','▧'),('/admin/tunggakan','Tunggakan','!'),('/admin/laporan-keuangan','Laporan Keuangan','▥')] %}
+        <a class="admin-nav-link {{ 'active' if active==href else '' }}" href="{{href}}"><span class="admin-nav-icon">{{icon}}</span>{{label}}</a>
+      {% endfor %}
+      <p class="admin-nav-section">Layanan</p>
+      {% for href,label,icon in [('/admin/keluhan','Keluhan','✉'),('/admin/rating','Rating & Ulasan','★'),('/admin/notifications','Notifikasi','♧')] %}
+        <a class="admin-nav-link {{ 'active' if active==href else '' }}" href="{{href}}"><span class="admin-nav-icon">{{icon}}</span>{{label}}</a>
+      {% endfor %}
+    </nav>
+    <form method="post" action="/logout" style="margin:0 1rem 1rem;border-top:1px solid #ffffff20;padding-top:.7rem"><input type="hidden" name="csrf" value="{{csrf}}"><button class="admin-nav-link" style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">⇥ Keluar</button></form>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:.8rem"><button class="admin-mobile-toggle" id="adminMenuToggle" type="button" aria-label="Buka menu">☰</button><div><div style="font-size:.67rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)">Panel Admin</div><strong>{{user.name|e}}</strong></div></div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <a href="/login" style="border:1px solid #ffffff30;border-radius:.7rem;padding:.55rem .75rem;color:#f8fafc;text-decoration:none;font-size:.78rem;font-weight:700">Ganti akun</a>
+        <div class="admin-notice" id="adminNotice">
+          <button class="admin-notice-button" type="button" id="adminNoticeToggle" aria-expanded="false"><span>♧</span><span class="hidden sm:inline">Notifikasi</span>{% if unread_notifications %}<span class="admin-notice-count">{{unread_notifications}}</span>{% endif %}</button>
+          <div class="admin-notice-menu" id="adminNoticeMenu" hidden>
+            <div class="admin-notice-title"><span>Notifikasi</span><form method="post" action="/notifications/mark-all"><input type="hidden" name="csrf" value="{{csrf}}"><button style="border:0;background:transparent;color:#6ee7b7;cursor:pointer;font-size:.75rem">Tandai dibaca</button></form></div>
+            {% for item in notification_preview %}<a class="admin-notice-item" href="/admin/notifications">{{item.message|e}}<small>{{item.created_at}}</small></a>{% else %}<div class="admin-notice-item" style="color:#94a3b8">Belum ada notifikasi baru.</div>{% endfor %}
+            <a class="admin-notice-all" href="/admin/notifications">Lihat semua notifikasi →</a>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.65rem;border-left:1px solid #ffffff28;padding-left:1rem"><div style="text-align:right"><strong style="display:block;font-size:.78rem">{{user.name|e}}</strong><small style="color:#94a3b8">Admin</small></div><span style="display:grid;width:2.5rem;height:2.5rem;place-items:center;border-radius:.8rem;background:linear-gradient(135deg,#10b981,#0d9488);font-weight:900">{{user.name[:1]|upper|e}}</span></div>
+      </div>
+    </header>
+    <main class="admin-page">
+      {% if flash %}<div class="admin-alert {{'error' if flash.kind=='error' else 'success'}}" role="status">{{flash.message|e}}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<script>
+(()=>{const sidebar=document.getElementById('adminSidebar'),veil=document.getElementById('adminVeil'),toggle=document.getElementById('adminMenuToggle');const close=()=>{sidebar.classList.remove('open');veil.classList.remove('show')};toggle?.addEventListener('click',()=>{sidebar.classList.add('open');veil.classList.add('show')});veil?.addEventListener('click',close);const noticeButton=document.getElementById('adminNoticeToggle'),noticeMenu=document.getElementById('adminNoticeMenu');noticeButton?.addEventListener('click',()=>{const open=noticeMenu.hidden;noticeMenu.hidden=!open;noticeButton.setAttribute('aria-expanded',String(open))});document.addEventListener('click',e=>{if(!e.target.closest('#adminNotice')){noticeMenu.hidden=true;noticeButton?.setAttribute('aria-expanded','false')}})})();
+</script>
+</body>
+</html>

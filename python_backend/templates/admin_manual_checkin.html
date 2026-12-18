@@ -1,0 +1,34 @@
+{% extends "admin_base.html" %}
+{% block title %}Check-in Penghuni{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-5xl space-y-5">
+  <section class="rounded-2xl bg-[#14243A] p-6 text-white">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#D8BE91]">Alur operasional</p>
+    <h1 class="mt-2 text-3xl font-extrabold">Check-in Penghuni</h1>
+    <p class="mt-2 max-w-3xl text-slate-200">Pemesanan dari aplikasi sudah membawa data penghuni dan kamar. Proses dari daftar pemesanan agar tidak memilih ulang. Form manual di bawah tetap tersedia untuk penyewa langsung.</p>
+    <div class="mt-5 grid gap-2 text-sm sm:grid-cols-3"><span>1 · Tinjau pemesanan</span><span>2 · Periksa bukti / pembayaran</span><span>3 · Konfirmasi check-in</span></div>
+  </section>
+  {% if flash %}<div role="status" class="rounded-xl border {{'border-red-200 bg-red-50 text-red-700' if flash.kind=='error' else 'border-emerald-200 bg-emerald-50 text-emerald-800'}} p-4 font-semibold">{{flash.message|e}}</div>{% endif %}
+  <section class="space-y-4">
+    <div><h2 class="text-xl font-bold text-[#14243A]">Pemesanan aplikasi yang siap check-in</h2><p class="mt-1 text-sm text-slate-600">Penghuni dan kamar sudah terkait otomatis dari pesanan. Pilih proses untuk membuka data dan melakukan konfirmasi.</p></div>
+    {% for booking in app_checkins %}
+    <article class="grid gap-4 rounded-2xl border border-[#E4E7EC] bg-white p-5 shadow md:grid-cols-[1fr_auto] md:items-center">
+      <div><h3 class="font-bold text-[#14243A]">{{booking.user_name|e}} · Kamar {{booking.no_kamar|e}}</h3><p class="mt-1 text-sm text-slate-600">{{booking.email|e}} · Check-in {{booking.tanggal_masuk}} · Rp {{'{:,.0f}'.format(booking.harga|float).replace(',', '.')}} / bulan</p>
+      {% if booking.pending_tx_id %}<p class="mt-2 text-sm font-semibold text-amber-800">Pembayaran awal menunggu konfirmasi · {{booking.pending_method|e if booking.pending_method else 'transfer'|e}}{% if booking.pending_proof %} · <a class="underline" href="/storage/{{booking.pending_proof|e}}" target="_blank">Lihat bukti transfer</a>{% elif booking.pending_method=='tunai' %} · Periksa penerimaan uang tunai{% endif %}</p>{% else %}<p class="mt-2 text-sm text-amber-800">Deposit lunas, tetapi pembayaran bulan pertama belum dikirim. Penghuni perlu mengirim pembayaran dari akunnya terlebih dahulu.</p>{% endif %}</div>
+      <a class="rounded-xl bg-[#C6A66B] px-4 py-3 text-center font-bold text-[#14243A]" href="/admin/pemesanan/{{booking.id}}">{% if booking.pending_tx_id %}Periksa &amp; konfirmasi{% else %}Lihat proses pesanan{% endif %}</a>
+    </article>
+    {% else %}<div class="rounded-xl border border-dashed bg-white p-6 text-sm text-slate-500">Belum ada pemesanan aplikasi yang menunggu proses check-in.</div>{% endfor %}
+  </section>
+  <section class="space-y-4 rounded-2xl border border-[#E4E7EC] bg-white p-5 shadow sm:p-7">
+    <div><p class="text-xs font-bold uppercase tracking-widest text-[#C6A66B]">Pesanan langsung / di luar aplikasi</p><h2 class="mt-1 text-2xl font-extrabold text-[#14243A]">Check-in Manual</h2><p class="mt-2 text-sm text-slate-600">Gunakan formulir ini jika penyewa tidak membuat pesanan melalui aplikasi.</p></div>
+    <form class="space-y-5" method="post" action="/transaksi/store"><input type="hidden" name="csrf" value="{{csrf}}">
+      <label class="block text-sm font-semibold">Akun penghuni *<select class="form-field mt-2" name="user_id" required><option value="">Pilih penghuni</option>{% for t in tenants %}<option value="{{t.id}}">{{t.name|e}} · {{t.email|e}}</option>{% endfor %}</select></label>
+      <label class="block text-sm font-semibold">Kamar kosong *<select class="form-field mt-2" name="kamar_id" id="room-select" required><option value="">Pilih kamar kosong</option>{% for r in rooms %}<option value="{{r.id}}" data-price="{{r.harga}}">{{r.no_kamar|e}} · Rp {{'{:,.0f}'.format(r.harga|float).replace(',', '.')}} / bulan</option>{% endfor %}</select></label>
+      <div id="room-summary" class="hidden rounded-xl border border-[#E4E7EC] bg-[#F9F8F5] p-4 text-sm"><b class="text-[#14243A]" id="room-name"></b><p class="mt-1 text-slate-600">Estimasi sewa <b id="total-estimate"></b></p><small class="text-slate-500">Pembayaran bisa dicatat setelah check-in pada menu Keuangan.</small></div>
+      <div class="grid gap-4 sm:grid-cols-2"><label class="block text-sm font-semibold">Tanggal masuk *<input class="form-field mt-2" type="date" name="tanggal_masuk" min="{{today}}" value="{{today}}" required></label><label class="block text-sm font-semibold">Durasi sewa (bulan) *<input class="form-field mt-2" type="number" name="durasi" id="duration" min="1" max="24" value="1" required></label></div>
+      <div class="flex flex-col-reverse gap-3 border-t pt-5 sm:flex-row sm:justify-end"><a href="/admin/penghuni" class="rounded-xl border px-5 py-3 text-center font-semibold">Batal</a><button class="rounded-xl bg-[#C6A66B] px-5 py-3 font-bold text-[#14243A]">Simpan Check-in Manual</button></div>
+    </form>
+  </section>
+</div>
+<script>const roomSelect=document.getElementById('room-select'),durationInput=document.getElementById('duration'),summary=document.getElementById('room-summary');function updateEstimate(){const option=roomSelect.selectedOptions[0],price=Number(option?.dataset.price||0),months=Math.max(1,Number(durationInput.value)||1);summary.classList.toggle('hidden',!price);if(price){document.getElementById('room-name').textContent='Kamar '+option.text.split(' · ')[0];document.getElementById('total-estimate').textContent='Rp '+new Intl.NumberFormat('id-ID').format(price*months)}}roomSelect.addEventListener('change',updateEstimate);durationInput.addEventListener('input',updateEstimate);</script>
+{% endblock %}
